@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/brython@3/brython.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/brython@3/brython_stdlib.js"></script>
+</head>
+<body onload="brython()">
+<button id="btn01">Brythonでカウント</button>
+<button id="btn02">JavaScriptでカウント</button>
+<br>
+<br>
+<div id="zone01">表示ゾーン:</div>
+<script type="text/python">
+from browser import bind, document, window
+
+window.nb = 0;
+
+@bind("#btn01", "click")
+def change(event):
+    document["zone01"] <= f" {window.nb}"
+    window.nb += 1
+</script>
+
+<script>
+
+document.getElementById("btn02").addEventListener("click", () => {
+    document.getElementById("zone01").append(" " + window.nb++);
+});
+</script>
+
+</body>
+</html>
