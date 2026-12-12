@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/brython@3/brython.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/brython@3/brython_stdlib.js"></script>
+</head>
+<body onload="brython()">
+<button id="btn01">Brythonでドロップダウン</button>
+<button id="btn02">JavaScriptでドロップダウン</button>
+<br>
+<br>
+<div id="zone01"></div>
+<script type="text/python">
+from browser import bind, document, html
+from browser.widgets.dialog import InfoDialog
+
+def show(event):
+    dropdown = event.target
+    num = dropdown.selectedIndex
+    InfoDialog("Demo", "Selected: {}".format(dropdown.options[num].value))
+
+@bind("#btn01", "click")
+def insert_dropdown(event):
+    document["zone01"].clear() #表示エリアクリア
+
+    document["zone01"] <= "Your choice(bry) : "
+    dropdown = html.SELECT(html.OPTION(f"Choice {i}") for i in range(5))
+    dropdown.bind("change", show)
+    document["zone01"] <= dropdown
+
+</script>
+
+<script>
+
+function show(event) {
+    const dropdown = event.target;
+    const num = dropdown.selectedIndex;
+    alert(`Demo\nSelected: ${dropdown.options[num].value}`);
+}
+
+document.getElementById("btn02").addEventListener("click", () => {
+    const zone01 = document.getElementById("zone01");
+    zone01.replaceChildren("Your choice(js) : ");
+
+    const dropdown = document.createElement("select");
+    for (let i = 0; i < 5; i++) {
+        const option = document.createElement("option");
+        option.textContent = `Choice ${i}`;
+        dropdown.appendChild(option);
+    }
+
+    dropdown.addEventListener("change", show);
+    zone01.appendChild(dropdown);
+});
+
+</script>
+
+</body>
+</html>
